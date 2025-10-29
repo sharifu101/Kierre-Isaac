@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Kierre Isaac — Professional Portfolio</title>
+  <meta name="description" content="Kierre Isaac — IAM Engineer | Okta & CIAM | Portfolio & Case Studies" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ============================
+       Theme: Modern Blue Gradient
+       Refined UI, glass cards, animations
+       Replace /assets/docs/*.pdf with your real file URLs
+       ============================ */
+
+    :root{
+      --bg-top: #0f172a;   /* deep navy */
+      --bg-bot: #1e293b;   /* slate blue */
+      --card-bg: rgba(255,255,255,0.03);
+      --glass: rgba(255,255,255,0.04);
+      --muted: #9fb3c8;
+      --text: #e8f6ff;
+      --accent-1: #06b6d4; /* cyan */
+      --accent-2: #3b82f6; /* blue */
+      --radius: 14px;
+      --max-width: 1200px;
+      --shadow: 0 12px 40px rgba(2,6,23,0.6);
+      --glass-blur: 8px;
+      --ease: cubic-bezier(.2,.9,.2,1);
+    }
+
+    /* Reset & base */
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Arial;background:linear-gradient(180deg,var(--bg-top) 0%,var(--bg-bot) 100%);color:var(--text);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+    a{color:inherit}
+    .wrap{max-width:var(--max-width);margin:0 auto;padding:28px}
+
+    /* Header */
+    header{position:sticky;top:18px;z-index:80}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:6px 12px;border-radius:12px}
+    .brand{display:flex;gap:14px;align-items:center}
+    .logo{width:60px;height:60px;border-radius:12px;display:grid;place-items:center;font-weight:800;background:linear-gradient(135deg,var(--accent-1),var(--accent-2));color:#001418}
+    .brand h1{font-size:18px;margin:0}
+    nav ul{display:flex;gap:12px;list-style:none;margin:0;padding:0}
+    .nav-link{padding:8px 12px;border-radius:10px;color:var(--muted);font-weight:600;text-decoration:none}
+    .nav-link:hover{background:var(--glass);color:var(--text)}
+
+    /* Hero (big) */
+    .hero{display:grid;grid-template-columns:1fr 380px;gap:30px;align-items:center;padding:40px 0}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);backdrop-filter: blur(var(--glass-blur));border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,0.03)}
+    .eyebrow{color:var(--accent-1);font-weight:800;letter-spacing:0.4px}
+    .hero h2{font-size:36px;margin:8px 0}
+    .lead{color:var(--muted);line-height:1.75;margin-top:12px;font-size:1.05rem}
+    .cta{display:flex;gap:12px;margin-top:18px}
+    .btn{padding:11px 16px;border-radius:10px;font-weight:800;border:1px solid rgba(255,255,255,0.04);cursor:pointer;background:transparent}
+    .btn-primary{background:linear-gradient(90deg,var(--accent-1),var(--accent-2));color:#001418}
+    .btn-ghost{color:var(--muted)}
+
+    /* Profile (right) */
+    .profile{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px}
+    .avatar{width:220px;height:220px;border-radius:18px;display:grid;place-items:center;font-weight:900;background:linear-gradient(135deg,#001219,#002f3a);font-size:56px}
+    .meta{color:var(--muted);font-size:14px}
+
+    /* Sections */
+    section{padding:56px 0;border-top:1px solid rgba(255,255,255,0.02)}
+    .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:18px}
+    .title{font-size:20px}
+    .desc{color:var(--muted);font-size:14px}
+
+    /* Two-column layout */
+    .cols{display:grid;grid-template-columns:1fr 380px;gap:26px;align-items:start}
+    .list{display:flex;flex-direction:column;gap:12px}
+    .exp{background:rgba(255,255,255,0.01);padding:14px;border-radius:10px}
+    .exp h4{margin:0 0 6px}
+    .meta-small{color:var(--muted);font-size:13px}
+
+    /* Skills */
+    .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+    .skill{background:rgba(255,255,255,0.01);padding:14px;border-radius:10px;text-align:center;font-weight:700}
+
+    /* Projects grid */
+    .projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+    .project{display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:18px;border-radius:12px;background:rgba(255,255,255,0.01);transition:transform .28s var(--ease), box-shadow .28s var(--ease)}
+    .project:hover{transform:translateY(-8px);box-shadow:0 18px 50px rgba(2,6,23,0.6)}
+    .project h4{color:var(--accent-1);margin:0;font-size:15px}
+    .project p{color:var(--muted);margin:0;font-size:14px}
+    .actions{display:flex;gap:10px;margin-top:12px}
+    .link{padding:9px 12px;border-radius:9px;border:1px solid rgba(255,255,255,0.04);background:transparent;font-weight:800;cursor:pointer}
+    .link.download{background:linear-gradient(90deg,var(--accent-1),#60a5fa);color:#001418}
+
+    /* Documents */
+    .docs{display:flex;flex-direction:column;gap:10px}
+    .doc-item{display:flex;justify-content:space-between;align-items:center;padding:12px;border-radius:10px;background:rgba(255,255,255,0.01)}
+    .doc-left{display:flex;flex-direction:column}
+    .doc-title{font-weight:700}
+    .doc-sub{color:var(--muted);font-size:13px}
+
+    /* Contact */
+    .contact-form{display:flex;flex-direction:column;gap:12px}
+    input,textarea{padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--text);font-size:14px}
+    textarea{min-height:140px;resize:vertical}
+    .small-muted{color:var(--muted);font-size:13px}
+
+    /* Footer */
+    footer{padding:28px 0;text-align:center;color:var(--muted);font-size:14px}
+
+    /* Modal (doc preview) */
+    .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(1,6,12,0.76);z-index:220;padding:20px}
+    .modal .frame-wrap{width:100%;max-width:980px;background:linear-gradient(180deg,#031524,#00121a);border-radius:12px;overflow:hidden;position:relative;border:1px solid rgba(255,255,255,0.03)}
+    .modal button.close{position:absolute;right:12px;top:12px;background:transparent;border:none;color:var(--text);font-weight:800;padding:8px;cursor:pointer}
+    .modal iframe{width:100%;height:80vh;border:0;background:#fff}
+
+    /* Reveal animations */
+    .reveal{opacity:0;transform:translateY(18px);transition:all .7s var(--ease)}
+    .reveal.show{opacity:1;transform:none}
+
+    /* Responsive */
+    @media (max-width:1024px){
+      .hero{grid-template-columns:1fr}
+      .cols{grid-template-columns:1fr}
+      nav ul{display:none}
+    }
+    @media (max-width:520px){
+      .avatar{width:140px;height:140px;font-size:32px}
+      .logo{width:48px;height:48px}
+      .project{padding:14px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap" id="page">
+    <!-- Header -->
+    <header>
+      <div class="nav">
+        <div class="brand" aria-hidden="false">
+          <div class="logo">KI</div>
+          <div>
+            <h1>Kierre Isaac</h1>
+            <div class="meta-small">IAM Engineer · Okta & CIAM · MS Cybersecurity</div>
+          </div>
+        </div>
+
+        <nav aria-label="Main navigation">
+          <ul>
+            <li><a class="nav-link" href="#home">Home</a></li>
+            <li><a class="nav-link" href="#about">About</a></li>
+            <li><a class="nav-link" href="#experience">Experience</a></li>
+            <li><a class="nav-link" href="#projects">Projects</a></li>
+            <li><a class="nav-link" href="#documents">Documents</a></li>
+            <li><a class="nav-link" href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <main>
+      <section id="home" class="hero">
+        <div class="card reveal">
+          <div class="eyebrow">IAM Engineer · Okta Certified · CIAM Certified</div>
+          <h2>Hi — I'm <strong>Kierre Isaac</strong></h2>
+          <p class="lead">Proud HBCU grad with dual Master’s in Cybersecurity & Homeland Security. From help desk → Lead IT Engineer → IAM specialist. I design secure identity lifecycles, automate onboarding, and mentor rising technologists. I solve what users break: <strong>Ctrl · Alt · Delete</strong>.</p>
+          <div class="cta">
+            <a class="btn btn-primary" href="https://www.linkedin.com/in/kierreisaac16?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app" target="_blank" rel="noopener">View LinkedIn</a>
+            <button class="btn btn-ghost" id="viewProjectsBtn">View Projects</button>
+          </div>
+        </div>
+
+        <aside class="profile card reveal" aria-label="Profile summary">
+          <div class="avatar" role="img" aria-label="Kierre Isaac">KI</div>
+          <div style="font-weight:800">Kierre Isaac</div>
+          <div class="meta">IAM Engineer — Okta · CIAM · MS Cybersecurity</div>
+          <div class="meta-small">Based in USA · Open to contract & mentoring</div>
+          <div style="margin-top:10px;display:flex;gap:8px;justify-content:center">
+            <a class="btn btn-ghost" href="#contact">Contact</a>
+            <a class="btn btn-ghost" href="#documents">Documents</a>
+          </div>
+        </aside>
+      </section>
+
+      <!-- ABOUT -->
+      <section id="about" class="reveal">
+        <div class="section-head">
+          <div>
+            <div class="title">About</div>
+            <div class="desc">Background, education & mentoring philosophy</div>
+          </div>
+        </div>
+
+        <div class="cols">
+          <div>
+            <div class="card">
+              <h3>Professional summary</h3>
+              <p class="meta-small" style="margin-top:10px;line-height:1.75">
+                As a graduate from Savannah State and Middle Georgia State, the transition into Identity & Access Management enabled work across TikTok, FanDuel, Toast, Bakkt and Insight Global. Focus areas include automation, onboarding, MFA, federation and identity governance. Passionate about mentorship and building resilient systems.
+              </p>
+
+              <h4 style="margin-top:16px">Core strengths</h4>
+              <ul class="meta-small" style="margin-top:8px;line-height:1.8">
+                <li>Identity & Access Management (Okta, SailPoint, CyberArk)</li>
+                <li>Automation & Scripting — PowerShell, Python</li>
+                <li>MFA & Token-based Access, SSO / Federation</li>
+                <li>ServiceNow, NetSuite, WDS, AD administration</li>
+              </ul>
+            </div>
+
+            <div class="card" style="margin-top:16px">
+              <h4>Education</h4>
+              <div class="exp" style="margin-top:8px">
+                <strong>Middle Georgia State University</strong>
+                <div class="meta-small">Dual Master's — Cybersecurity & Digital Forensics / Homeland Security (2022–2023) · GPA 3.7</div>
+              </div>
+              <div class="exp" style="margin-top:10px">
+                <strong>Savannah State University</strong>
+                <div class="meta-small">Bachelor’s — Computer & Information Sciences (2011–2016)</div>
+              </div>
+            </div>
+          </div>
+
+          <aside>
+            <div class="card">
+              <h4>Contact</h4>
+              <div class="meta-small" style="margin-top:8px">Email: <a href="mailto:hello@kierreisaac.example">hello@kierreisaac.example</a></div>
+              <div class="meta-small" style="margin-top:6px">LinkedIn: <a href="https://www.linkedin.com/in/kierreisaac16?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app" target="_blank" rel="noopener">/in/kierreisaac16</a></div>
+              <div style="margin-top:12px"><strong>Open to:</strong><div class="meta-small" style="margin-top:6px">Contract · Mentorship · Full-time</div></div>
+            </div>
+
+            <div class="card" style="margin-top:16px">
+              <h4>Certifications</h4>
+              <ul class="meta-small" style="margin-top:8px;line-height:1.7">
+                <li>Okta Certified Professional — Nov 2022</li>
+                <li>Certified Identity & Access Manager (CIAM) — Feb 2023</li>
+                <li>Team Leadership — McKinsey (Jan 2024)</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- EXPERIENCE -->
+      <section id="experience" class="reveal">
+        <div class="section-head">
+          <div>
+            <div class="title">Experience</div>
+            <div class="desc">Selected roles & impact</div>
+          </div>
+        </div>
+
+        <div class="cols">
+          <div class="list">
+            <div class="exp">
+              <h4>Sr. IAM Engineer — Insight Global</h4>
+              <div class="meta-small">Oct 2024 — Present</div>
+              <p class="meta-small" style="margin-top:8px">Leading IAM integrations, client onboarding automation, and identity governance projects.</p>
+            </div>
+
+            <div class="exp">
+              <h4>IAM Engineer — TikTok</h4>
+              <div class="meta-small">Feb 2024 — Oct 2024 · Mountain View (Hybrid)</div>
+              <p class="meta-small" style="margin-top:8px">Worked on identity orchestration, SSO and federation across global services.</p>
+            </div>
+
+            <div class="exp">
+              <h4>IAM Engineer — FanDuel</h4>
+              <div class="meta-small">Mar 2022 — Mar 2024 · Atlanta</div>
+              <p class="meta-small" style="margin-top:8px">Built onboarding flows, RBAC and enterprise MFA programs for thousands of users.</p>
+            </div>
+
+            <div class="exp">
+              <h4>Senior Desktop Engineer — Bakkt</h4>
+              <div class="meta-small">Oct 2018 — Jul 2021</div>
+              <p class="meta-small" style="margin-top:8px">Imaging, AD administration, token-based VPN access and device lifecycle management.</p>
+            </div>
+          </div>
+
+          <aside>
+            <div class="card">
+              <h4>Impact & Metrics</h4>
+              <ul class="meta-small" style="margin-top:8px;line-height:1.7">
+                <li>Onboarding automation: significantly reduced ticket volume and mean time to access.</li>
+                <li>MFA deployment across 5k+ users (enterprise rollout).</li>
+                <li>Zero-trust pilots & SOC2 audit readiness support.</li>
+              </ul>
+            </div>
+
+            <div class="card" style="margin-top:16px">
+              <h4>Volunteer</h4>
+              <p class="meta-small" style="margin-top:8px">Head Coach — i9 Sports (2017 — Present). Youth coaching & community outreach.</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section id="projects" class="reveal">
+        <div class="section-head">
+          <div>
+            <div class="title">Projects & Case Studies</div>
+            <div class="desc">Short summaries + preview & download for each portfolio document.</div>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+          <!-- 10 placeholders: PLEASE replace /assets/docs/*.pdf with your actual file URLs -->
+          <article class="project">
+            <div>
+              <h4>01 — IAM Onboarding Automation</h4>
+              <p>Automated Okta provisioning and deprovisioning to reduce manual onboarding steps.</p>
+            </div>
+            <div class="actions">
+              <button class="link" data-file="/assets/docs/01-iam-onboarding.pdf" onclick="previewDoc(event)">Preview</button>
+              <a class="link download" href="/assets/docs/01-iam-onboarding.pdf" download>Download</a>
+            </div>
+          </article>
+
+          <article class="project">
+            <div>
+              <h4>02 — Enterprise MFA Rollout</h4>
+              <p>Design & rollout of enterprise MFA including staff training & helpdesk playbooks.</p>
+            </div>
+            <div class="actions">
+              <button class="link" data-file="/assets/docs/02-mfa-rollout.pdf" onclick="previewDoc(event)">Preview</button>
+              <a class="link download" href="/assets/docs/02-mfa-rollout.pdf" download>Download</a>
+            </div>
+          </article>
+
+          <article class="project">
+            <div>
+              <h4>03 — Zero Trust Policy Framework</h4>
+              <p>Reference architecture for identity-driven zero-trust enforcement.</p>
+            </div>
+            <div class="actions">
+              <button class="link" data-file="/assets/docs/03-zero-trust.pdf" onclick="previewDoc(event)">Preview</button>
+              <a class="link download" href="/assets/docs/03-zero-trust.pdf" download>Download</a>
+            </div>
+          </article>
+
+          <article class="project">
+            <div>
+              <h4>04 — Secure API Gateway</h4>
+              <p>OAuth2 / OIDC implementation and API access governance for internal services.</p>
+            </div>
+            <div class="actions">
+              <button class="link" data-file="/assets/docs/04-api-gateway.pdf" onclick="previewDoc(event)">Preview</button>
+              <a class="link download" href="/assets/docs/04-api-gateway.pdf" download>Download</a>
+            </div>
+          </article>
+
+          <article class="project">
+            <div>
+              <h4>05 — RBAC & Least Privilege</h4>
+              <p>Role design, entitlement reviews, and automated remediation for least privilege.</p>
+            </div>
+            <div class="actions">
+              <button class="link" data-file="/assets/docs/05-rbac.pdf" onclick="previewDoc(event)">Preview</button>
+              <a class="link download" href="/assets/docs/05-rbac.pdf" download>Download</a>
+            </div>
+          </article>
+
+          <article class="project">
+            <div>
+              <h4>06 — Passwordless Authentication</h4>
+              <p>Implemented WebAuthn + FIDO2 for modernized passwordless sign-in.</p>
+            </div>
+            <div class="actions">
+              <button class="link" data-file="/assets/docs/06-passwordless.pdf" onclick="previewDoc(event)">Preview</button>
+              <a class="link download" href="/assets/docs/06-passwordless.pdf" download>Download</a>
+            </div>
+          </article>
+
+          <article class="project">
+            <div>
+              <h4>07 — Audit & Compliance Dashboard</h4>
+              <p>Real-time reporting & alerting for IAM compliance and audits.</p>
+            </div>
+            <div class="actions">
+              <button class="link" data-file="/assets/docs/07-audit-dashboard.pdf" onclick="previewDoc(event)">Preview</button>
+              <a class="link download" href="/assets/docs/07-audit-dashboard.pdf" download>Download</a>
+            </div>
+          </article>
+
+          <article class="project">
+            <div>
+              <h4>08 — Federation & SSO</h4>
+              <p>Cross-domain SAML/OpenID federation for secure cross-platform access.</p>
+            </div>
+            <div class="actions">
+              <button class="link" data-file="/assets/docs/08-federation.pdf" onclick="previewDoc(event)">Preview</button>
+              <a class="link download" href="/assets/docs/08-federation.pdf" download>Download</a>
+            </div>
+          </article>
+
+          <article class="project">
+            <div>
+              <h4>09 — Incident Response Simulation</h4>
+              <p>IAM-focused breach tabletop and remediation playbooks to improve readiness.</p>
+            </div>
+            <div class="actions">
+              <button class="link" data-file="/assets/docs/09-incident-response.pdf" onclick="previewDoc(event)">Preview</button>
+              <a class="link download" href="/assets/docs/09-incident-response.pdf" download>Download</a>
+            </div>
+          </article>
+
+          <article class="project">
+            <div>
+              <h4>10 — Cloud Access Security Model</h4>
+              <p>Cloud access framework ensuring SOC2 / ISO compliance and least-privilege patterns.</p>
+            </div>
+            <div class="actions">
+              <button class="link" data-file="/assets/docs/10-cloud-access.pdf" onclick="previewDoc(event)">Preview</button>
+              <a class="link download" href="/assets/docs/10-cloud-access.pdf" download>Download</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- DOCUMENTS -->
+      <section id="documents" class="reveal">
+        <div class="section-head">
+          <div>
+            <div class="title">Documents</div>
+            <div class="desc">All portfolio docs, certificates & resume — preview or download.</div>
+          </div>
+        </div>
+
+        <div class="card docs">
+          <div class="doc-item">
+            <div class="doc-left">
+              <div class="doc-title">Resume — Kierre Isaac (PDF)</div>
+              <div class="doc-sub">Latest CV — use for applications</div>
+            </div>
+            <div class="doc-actions">
+              <button class="link" data-file="/assets/docs/resume.pdf" onclick="previewDoc(event)">Preview</button>
+              <a class="link download" href="/assets/docs/resume.pdf" download>Download</a>
+            </div>
+          </div>
+
+          <div class="doc-item">
+            <div class="doc-left">
+              <div class="doc-title">IAM Onboarding — Case Study</div>
+              <div class="doc-sub">Design & metrics (PDF)</div>
+            </div>
+            <div class="doc-actions">
+              <button class="link" data-file="/assets/docs/01-iam-onboarding.pdf" onclick="previewDoc(event)">Preview</button>
+              <a class="link download" href="/assets/docs/01-iam-onboarding.pdf" download>Download</a>
+            </div>
+          </div>
+
+          <div class="doc-item">
+            <div class="doc-left">
+              <div class="doc-title">MFA Rollout — Training</div>
+              <div class="doc-sub">Training slides & handbook</div>
+            </div>
+            <div class="doc-actions">
+              <button class="link" data-file="/assets/docs/02-mfa-rollout.pdf" onclick="previewDoc(event)">Preview</button>
+              <a class="link download" href="/assets/docs/02-mfa-rollout.pdf" download>Download</a>
+            </div>
+          </div>
+
+          <!-- ADD more doc-item blocks for the rest of your docs (up to 10) -->
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" class="reveal">
+        <div class="section-head">
+          <div>
+            <div class="title">Contact</div>
+            <div class="desc">Get in touch for mentoring, contract work or full-time roles.</div>
+          </div>
+        </div>
+
+        <div class="cols">
+          <div>
+            <div class="card contact">
+              <form id="contactForm" class="contact-form" novalidate>
+                <label class="meta-small">Name
+                  <input id="cname" name="name" required />
+                </label>
+                <label class="meta-small">Email
+                  <input id="cemail" name="email" type="email" required />
+                </label>
+                <label class="meta-small">Message
+                  <textarea id="cmsg" name="message" required></textarea>
+                </label>
+                <div style="display:flex;gap:12px;align-items:center">
+                  <button class="btn btn-primary" type="submit">Send Message</button>
+                  <div id="cstatus" class="small-muted" aria-live="polite"></div>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <aside>
+            <div class="card">
+              <h4>Quick info</h4>
+              <p class="meta-small">Email: <a href="mailto:hello@kierreisaac.example">hello@kierreisaac.example</a></p>
+              <p class="meta-small">LinkedIn: <a href="https://www.linkedin.com/in/kierreisaac16?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app" target="_blank" rel="noopener">/in/kierreisaac16</a></p>
+              <p style="margin-top:10px"><strong>Available for:</strong> <span class="meta-small">Contract · Mentorship · Full-time</span></p>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="meta-small">© <span id="year"></span> Kierre Isaac · Built professionally.</div>
+    </footer>
+  </div>
+
+  <!-- Modal (Document preview) -->
+  <div id="docModal" class="modal" role="dialog" aria-hidden="true" aria-label="Document preview">
+    <div class="frame-wrap">
+      <button class="close" id="closeModal" aria-label="Close preview">Close</button>
+      <iframe id="docFrame" title="Document preview"></iframe>
+    </div>
+  </div>
+
+  <script>
+    // Populate year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Smooth scroll for header links
+    document.querySelectorAll('a.nav-link, a[href^="#"]').forEach(function(a){
+      a.addEventListener('click', function(e){
+        const href = a.getAttribute('href');
+        if(href && href.startsWith('#')){
+          e.preventDefault();
+          const el = document.querySelector(href);
+          if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+        }
+      });
+    });
+
+    // Reveal on scroll
+    const revealTargets = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){ entry.target.classList.add('show'); observer.unobserve(entry.target); }
+      });
+    }, {threshold:0.12});
+    revealTargets.forEach(t => observer.observe(t));
+
+    // Projects quick nav button
+    document.getElementById('viewProjectsBtn').addEventListener('click', function(){ document.getElementById('projects').scrollIntoView({behavior:'smooth'}); });
+
+    // Contact form demo (replace with real backend or email API)
+    document.getElementById('contactForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const status = document.getElementById('cstatus');
+      // Basic front-end validation
+      const name = document.getElementById('cname').value.trim();
+      const email = document.getElementById('cemail').value.trim();
+      const msg = document.getElementById('cmsg').value.trim();
+      if(!name || !email || !msg){ status.textContent = 'Please complete all fields.'; return; }
+      status.textContent = 'Message sent (demo). Connect this form to an email service to enable real submissions.';
+      e.target.reset();
+    });
+
+    // Document preview modal functions
+    function previewDoc(event){
+      const btn = event.currentTarget;
+      const file = btn.getAttribute('data-file');
+      if(!file){ alert('No document URL provided. Replace data-file attribute with the PDF URL.'); return; }
+      const modal = document.getElementById('docModal');
+      const frame = document.getElementById('docFrame');
+
+      // Use Google Docs viewer fallback if embedding blocked (optional)
+      // frame.src = 'https://docs.google.com/gview?url=' + encodeURIComponent(location.origin + file) + '&embedded=true';
+
+      frame.src = file; // preferable when PDFs are hosted with proper headers
+      modal.style.display = 'flex';
+      modal.setAttribute('aria-hidden','false');
+      document.body.style.overflow = 'hidden';
+    }
+    document.getElementById('closeModal').addEventListener('click', function(){
+      const modal = document.getElementById('docModal');
+      document.getElementById('docFrame').src = '';
+      modal.style.display = 'none';
+      modal.setAttribute('aria-hidden','true');
+      document.body.style.overflow = '';
+    });
+
+    // Accessibility: close modal on Escape
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape' && document.getElementById('docModal').style.display === 'flex'){
+        document.getElementById('closeModal').click();
+      }
+    });
+  </script>
+</body>
+</html>
