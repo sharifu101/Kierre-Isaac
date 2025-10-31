@@ -114,6 +114,31 @@
     .reveal{opacity:0;transform:translateY(18px);transition:all .7s var(--ease)}
     .reveal.show{opacity:1;transform:none}
 
+
+
+    .link {
+  padding:9px 12px;
+  border-radius:9px;
+  border:1px solid rgba(255,255,255,0.04);
+  background:transparent;
+  font-weight:800;
+  cursor:pointer;
+  transition: all 0.3s ease;
+}
+
+.link[data-file] {
+  background: linear-gradient(90deg, rgba(6,182,212,0.7), rgba(59,130,246,0.7));
+  color: #fff;
+  border: none;
+}
+
+.link[data-file]:hover {
+  background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+  transform: translateY(-2px);
+}
+
+
+
     /* Responsive */
     @media (max-width:1024px){
       .hero{grid-template-columns:1fr}
@@ -133,7 +158,7 @@
     <header>
       <div class="nav">
         <div class="brand" aria-hidden="false">
-          <div class="logo">KI</div>
+          <!-- <div class="logo">KI</div> -->
           <div>
             <h1>Kierre Isaac</h1>
             <div class="meta-small">IAM Engineer · Okta & CIAM · MS Cybersecurity</div>
@@ -157,9 +182,12 @@
     <main>
       <section id="home" class="hero">
         <div class="card reveal">
-          <div class="eyebrow">IAM Engineer · Okta Certified · CIAM Certified</div>
+          <div  class="eyebrow">IAM Engineer · Okta Certified · CIAM Certified</div>
           <h2>Hi — I'm <strong>Kierre Isaac</strong></h2>
-          <p class="lead">Proud HBCU grad with dual Master’s in Cybersecurity & Homeland Security. From help desk → Lead IT Engineer → IAM specialist. I design secure identity lifecycles, automate onboarding, and mentor rising technologists. I solve what users break: <strong>Ctrl · Alt · Delete</strong>.</p>
+          <p style="text-align: justify; font-size: 14px; font-style: italic;" class="lead">As a proud graduate of an HBCU with a degree in Computer Information Systems and a subsequent Master's in Cybersecurity from Middle Georgia State, my career journey has been as enriching as it has been transformative. From the humble beginnings at an IT help desk to ascending the ranks to become a Lead IT Engineer, each step has been a building block towards a fulfilling career in the realm of information technology and cybersecurity. <br><br> The transition to the Identity and Access Management (IAM) industry was a natural progression for me. It was an opportunity to leverage the extensive groundwork laid during my early years in IT. This shift wasn't just about advancing my career; it was about stepping into a field that's at the forefront of protecting digital identities and ensuring secure access in an increasingly interconnected world.
+<br> <br>  
+Beyond the technicalities and the achievements, what truly fuels my passion is the opportunity to mentor and give back to the community. There's an unparalleled joy in assisting those navigating the complexities of IT and cybersecurity. My favorite role isn't defined by titles or accolades but by the chance to guide someone who's stuck in their journey, just as I was supported by mentors who generously shared their time and energy with me. <br> <br>I firmly believe in the power of passing on the knowledge and encouragement I received. The simplest, yet most impactful way to help someone isn't through grand gestures but by offering the same energy and time that once made a difference in my life. As I continue to grow in my career, my commitment to mentoring and community engagement remains unwavering. It's not just about paving the way for future IT and cybersecurity professionals; it's about building a community where everyone feels supported and empowered to reach their full potential.
+<strong>Ctrl · Alt · Delete</strong>.</p>
           <div class="cta">
             <a class="btn btn-primary" href="https://www.linkedin.com/in/kierreisaac16?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app" target="_blank" rel="noopener">View LinkedIn</a>
             <button class="btn btn-ghost" id="viewProjectsBtn">View Projects</button>
@@ -167,7 +195,10 @@
         </div>
 
         <aside class="profile card reveal" aria-label="Profile summary">
-          <div class="avatar" role="img" aria-label="Kierre Isaac">KI</div>
+          <div class="avatar" role="img" aria-label="Kierre Isaac">
+  <img src="images/kirre.png" alt="Kierre Isaac" style="width:100%;height:100%;border-radius:18px;object-fit:cover;">
+</div>
+
           <div style="font-weight:800">Kierre Isaac</div>
           <div class="meta">IAM Engineer — Okta · CIAM · MS Cybersecurity</div>
           <div class="meta-small">Based in USA · Open to contract & mentoring</div>
@@ -304,100 +335,111 @@
           <!-- 10 placeholders: PLEASE replace /assets/docs/*.pdf with your actual file URLs -->
           <article class="project">
             <div>
-              <h4>01 — IAM Onboarding Automation</h4>
-              <p>Automated Okta provisioning and deprovisioning to reduce manual onboarding steps.</p>
+              <h4>01 Agile Application Onboarding & Sprint Execution</h4>
+              <p>Executed end-to-end application onboarding initiatives using Agile methodologies in Jira </p>
             </div>
             <div class="actions">
-              <button class="link" data-file="/assets/docs/01-iam-onboarding.pdf" onclick="previewDoc(event)">Preview</button>
-              <a class="link download" href="/assets/docs/01-iam-onboarding.pdf" download>Download</a>
+              <button class="link" data-file="./portfilo/Agile_Sprint_Management.pdf" onclick="previewDoc(event)">Preview</button>
+              <a class="link download" href="./portfilo/Agile_Sprint_Management.pdf" download>Download</a>
             </div>
           </article>
 
           <article class="project">
             <div>
-              <h4>02 — Enterprise MFA Rollout</h4>
-              <p>Design & rollout of enterprise MFA including staff training & helpdesk playbooks.</p>
+              <h4>02 — Birthright Access Implementation Strategy</h4>
+              <p>Led enterprise-wide birthright access standardization initiative to establish automated, role-based provisioning for new
+hires</p>
             </div>
             <div class="actions">
-              <button class="link" data-file="/assets/docs/02-mfa-rollout.pdf" onclick="previewDoc(event)">Preview</button>
-              <a class="link download" href="/assets/docs/02-mfa-rollout.pdf" download>Download</a>
+              <button class="link" data-file="./portfilo/Birthright_Access_Implementation.pdf" onclick="previewDoc(event)">Preview</button>
+              <a class="link download" href="./portfilo/Birthright_Access_Implementation.pdf" download>Download</a>
             </div>
           </article>
 
           <article class="project">
             <div>
-              <h4>03 — Zero Trust Policy Framework</h4>
-              <p>Reference architecture for identity-driven zero-trust enforcement.</p>
+              <h4>03 — RBAC Implementation - SOC 2 Compliance Evidence</h4>
+              <p>Essential tasks and basic system interactions
+Advanced
+Operations
+Complex functions with limited management capabilities</p>
             </div>
             <div class="actions">
-              <button class="link" data-file="/assets/docs/03-zero-trust.pdf" onclick="previewDoc(event)">Preview</button>
-              <a class="link download" href="/assets/docs/03-zero-trust.pdf" download>Download</a>
+              <button class="link" data-file="./portfilo/RBAC_Compliance_Evidence_CA24.pdf" onclick="previewDoc(event)">Preview</button>
+              <a class="link download" href="./portfilo/RBAC_Compliance_Evidence_CA24.pdf" download>Download</a>
             </div>
           </article>
 
           <article class="project">
             <div>
-              <h4>04 — Secure API Gateway</h4>
-              <p>OAuth2 / OIDC implementation and API access governance for internal services.</p>
+              <h4>04 — Enterprise RBAC Framework & Implementation Best Practices</h4>
+              <p>Designed and implemented a standardized 5-level Role-Based Access Control (RBAC) hierarchy aligned with NIST
+800-53 AC-2 (Account Management) and AC-6 (Least Privilege) controls</p>
             </div>
             <div class="actions">
-              <button class="link" data-file="/assets/docs/04-api-gateway.pdf" onclick="previewDoc(event)">Preview</button>
-              <a class="link download" href="/assets/docs/04-api-gateway.pdf" download>Download</a>
+              <button class="link" data-file="./portfilo/RBAC_Framework_Best_Practices.pdf" onclick="previewDoc(event)">Preview</button>
+              <a class="link download" href="./portfilo/RBAC_Framework_Best_Practices.pdf" download>Download</a>
             </div>
           </article>
 
           <article class="project">
             <div>
-              <h4>05 — RBAC & Least Privilege</h4>
-              <p>Role design, entitlement reviews, and automated remediation for least privilege.</p>
+              <h4>05 — SailPoint API Integration & Application Onboarding Process
+</h4>
+              <p>This technical
+process encompasses stakeholder engagement, API documentation analysis, RESTful endpoint testing, SCIM
+provisioning configuration, and full user lifecycle automation.</p>
             </div>
             <div class="actions">
-              <button class="link" data-file="/assets/docs/05-rbac.pdf" onclick="previewDoc(event)">Preview</button>
-              <a class="link download" href="/assets/docs/05-rbac.pdf" download>Download</a>
+              <button class="link" data-file="./portfilo/SailPoint_API_Integration_Process.pdf" onclick="previewDoc(event)">Preview</button>
+              <a class="link download" href="./portfilo/SailPoint_API_Integration_Process.pdf" download>Download</a>
             </div>
           </article>
 
           <article class="project">
             <div>
-              <h4>06 — Passwordless Authentication</h4>
-              <p>Implemented WebAuthn + FIDO2 for modernized passwordless sign-in.</p>
+              <h4>06 — SailPoint IGA Application Onboarding Framework
+</h4>
+              <p>This standardized intake process ensures all enterprise applications are properly documented, riskassessed, and configured for automated provisioning, access reviews, and compliance monitoring.</p>
             </div>
             <div class="actions">
-              <button class="link" data-file="/assets/docs/06-passwordless.pdf" onclick="previewDoc(event)">Preview</button>
-              <a class="link download" href="/assets/docs/06-passwordless.pdf" download>Download</a>
+              <button class="link" data-file="./portfilo/SailPoint_Application_Onboarding.pdf" onclick="previewDoc(event)">Preview</button>
+              <a class="link download" href="./portfilo/SailPoint_Application_Onboarding.pdf" download>Download</a>
             </div>
           </article>
 
           <article class="project">
             <div>
-              <h4>07 — Audit & Compliance Dashboard</h4>
-              <p>Real-time reporting & alerting for IAM compliance and audits.</p>
+              <h4>07 — SailPoint Connector Configuration & Technical Implementation</h4>
+              <p>Executed hands-on SailPoint IdentityIQ/IdentityNow connector configuration for enterprise applications using Web
+Services (REST API), out-of-the-box connectors, and flat file imports.</p>
             </div>
             <div class="actions">
-              <button class="link" data-file="/assets/docs/07-audit-dashboard.pdf" onclick="previewDoc(event)">Preview</button>
-              <a class="link download" href="/assets/docs/07-audit-dashboard.pdf" download>Download</a>
+              <button class="link" data-file="./portfilo/SailPoint_Connector_Configuration.pdf" onclick="previewDoc(event)">Preview</button>
+              <a class="link download" href="./portfilo/SailPoint_Connector_Configuration.pdf" download>Download</a>
             </div>
           </article>
 
           <article class="project">
             <div>
-              <h4>08 — Federation & SSO</h4>
-              <p>Cross-domain SAML/OpenID federation for secure cross-platform access.</p>
+              <h4>08 — SharePoint Security Governance - Copilot Readiness</h4>
+              <p>Led SharePoint security lockdown initiative to prepare the environment for Microsoft Copilot deployment.</p>
             </div>
             <div class="actions">
-              <button class="link" data-file="/assets/docs/08-federation.pdf" onclick="previewDoc(event)">Preview</button>
-              <a class="link download" href="/assets/docs/08-federation.pdf" download>Download</a>
+              <button class="link" data-file="./portfilo/SharePoint_Security_Copilot_Readiness.pdf" onclick="previewDoc(event)">Preview</button>
+              <a class="link download" href="./portfilo/SharePoint_Security_Copilot_Readiness.pdf" download>Download</a>
             </div>
           </article>
 
           <article class="project">
             <div>
-              <h4>09 — Incident Response Simulation</h4>
-              <p>IAM-focused breach tabletop and remediation playbooks to improve readiness.</p>
+              <h4>09 — SharePoint Site Remediation Project
+</h4>
+              <p>Executed enterprise-wide access remediation initiative across 8 business-critical SharePoint sites.</p>
             </div>
             <div class="actions">
-              <button class="link" data-file="/assets/docs/09-incident-response.pdf" onclick="previewDoc(event)">Preview</button>
-              <a class="link download" href="/assets/docs/09-incident-response.pdf" download>Download</a>
+              <button class="link" data-file="./portfilo/SharePoint_Site_Remediation_Project.pdf" onclick="previewDoc(event)">Preview</button>
+              <a class="link download" href="./portfilo/SharePoint_Site_Remediation_Project.pdf" download>Download</a>
             </div>
           </article>
 
@@ -407,8 +449,8 @@
               <p>Cloud access framework ensuring SOC2 / ISO compliance and least-privilege patterns.</p>
             </div>
             <div class="actions">
-              <button class="link" data-file="/assets/docs/10-cloud-access.pdf" onclick="previewDoc(event)">Preview</button>
-              <a class="link download" href="/assets/docs/10-cloud-access.pdf" download>Download</a>
+              <button class="link" data-file="./portfilo/SharePoint_Site_Remediation_Project.pdf" onclick="previewDoc(event)">Preview</button>
+              <a class="link download" href="./portfilo/SharePoint_Site_Remediation_Project.pdf" download>Download</a>
             </div>
           </article>
         </div>
@@ -418,8 +460,8 @@
       <section id="documents" class="reveal">
         <div class="section-head">
           <div>
-            <div class="title">Documents</div>
-            <div class="desc">All portfolio docs, certificates & resume — preview or download.</div>
+            <div class="title">Document</div>
+            <div class="desc">My resume — preview or download.</div>
           </div>
         </div>
 
@@ -430,19 +472,19 @@
               <div class="doc-sub">Latest CV — use for applications</div>
             </div>
             <div class="doc-actions">
-              <button class="link" data-file="/assets/docs/resume.pdf" onclick="previewDoc(event)">Preview</button>
-              <a class="link download" href="/assets/docs/resume.pdf" download>Download</a>
+              <button class="link" data-file="./portfilo/Kisaac 2025.pdf" onclick="previewDoc(event)">Preview</button>
+              <a class="link download" href="./portfilo/Kisaac 2025.pdf" download>Download</a>
             </div>
           </div>
 
-          <div class="doc-item">
+          <!-- <div class="doc-item">
             <div class="doc-left">
               <div class="doc-title">IAM Onboarding — Case Study</div>
               <div class="doc-sub">Design & metrics (PDF)</div>
             </div>
             <div class="doc-actions">
-              <button class="link" data-file="/assets/docs/01-iam-onboarding.pdf" onclick="previewDoc(event)">Preview</button>
-              <a class="link download" href="/assets/docs/01-iam-onboarding.pdf" download>Download</a>
+              <button class="link" data-file="./portfilo/Agile_Sprint_Management.pdf" onclick="previewDoc(event)">Preview</button>
+              <a class="link download" href="./portfilo/Agile_Sprint_Management.pdf" download>Download</a>
             </div>
           </div>
 
@@ -453,9 +495,9 @@
             </div>
             <div class="doc-actions">
               <button class="link" data-file="/assets/docs/02-mfa-rollout.pdf" onclick="previewDoc(event)">Preview</button>
-              <a class="link download" href="/assets/docs/02-mfa-rollout.pdf" download>Download</a>
+              <a class="link download" href="./portfilo/Birthright_Access_Implementation.pdf" download>Download</a>
             </div>
-          </div>
+          </div> -->
 
           <!-- ADD more doc-item blocks for the rest of your docs (up to 10) -->
         </div>
